@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KidEmpire — Built by Kids, For Kids</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#05050a;font-family:'Segoe UI',Arial,sans-serif;color:#fff;overflow-x:hidden;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(5,5,10,0.95);border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+.logo{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#a29bfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:#888;text-decoration:none;font-size:0.82rem;font-weight:700;transition:color 0.2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{padding:9px 22px;background:linear-gradient(135deg,#ff6b6b,#ffd93d);border:none;border-radius:50px;font-size:0.78rem;font-weight:900;color:#000;cursor:pointer;text-decoration:none;letter-spacing:0.5px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative;overflow:hidden;}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.12;}
+.orb1{width:500px;height:500px;background:#ff6b6b;top:-150px;left:-100px;animation:float1 8s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:#4d96ff;bottom:-100px;right:-100px;animation:float2 10s ease-in-out infinite;}
+.orb3{width:300px;height:300px;background:#ffd93d;top:40%;left:55%;animation:float3 7s ease-in-out infinite;}
+.orb4{width:250px;height:250px;background:#6bcb77;top:20%;right:20%;animation:float1 9s ease-in-out infinite reverse;}
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(25px);}}
+@keyframes float3{0%,100%{transform:translateX(0);}50%{transform:translateX(-20px);}}
+.hero-content{position:relative;z-index:2;}
+.hero-badge{display:inline-block;padding:7px 20px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50px;font-size:0.65rem;font-weight:800;letter-spacing:3px;color:#aaa;margin-bottom:28px;}
+.hero h1{font-size:5rem;font-weight:900;line-height:1.05;margin-bottom:24px;max-width:900px;}
+.hero h1 .rainbow{background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#a29bfe,#ff6b6b);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rainbowShift 4s linear infinite;}
+@keyframes rainbowShift{0%{background-position:0%;}100%{background-position:200%;}}
+.hero p{font-size:1.1rem;color:#777;max-width:600px;line-height:1.9;margin:0 auto 48px;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-main{padding:16px 40px;background:linear-gradient(135deg,#ff6b6b,#ffd93d);border:none;border-radius:50px;font-size:0.95rem;font-weight:900;color:#000;cursor:pointer;letter-spacing:0.5px;transition:transform 0.2s,box-shadow 0.2s;}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,107,107,0.4);}
+.btn-ghost{padding:16px 40px;background:transparent;border:2px solid rgba(255,255,255,0.15);border-radius:50px;font-size:0.95rem;font-weight:700;color:#fff;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.4);}
+.hero-stats{display:flex;gap:48px;margin-top:80px;flex-wrap:wrap;justify-content:center;}
+.h-stat{text-align:center;}
+.h-stat-n{font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-stat-l{font-size:0.65rem;letter-spacing:2px;color:#444;margin-top:4px;}
+
+/* SECTION */
+.section{padding:100px 48px;max-width:1200px;margin:0 auto;}
+.section-tag{font-size:0.6rem;letter-spacing:4px;font-weight:900;margin-bottom:12px;}
+.section-h{font-size:2.8rem;font-weight:900;margin-bottom:16px;line-height:1.15;}
+.section-sub{font-size:1rem;color:#666;max-width:560px;line-height:1.8;margin-bottom:60px;}
+
+/* PRODUCTS GRID */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.product-card{border-radius:20px;padding:32px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.06);}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.product-card.big{grid-column:span 2;}
+.product-icon{font-size:3rem;margin-bottom:20px;}
+.product-card.big .product-icon{font-size:5rem;}
+.product-name{font-size:1rem;font-weight:900;margin-bottom:8px;letter-spacing:1px;}
+.product-card.big .product-name{font-size:1.6rem;}
+.product-desc{font-size:0.78rem;color:rgba(255,255,255,0.6);line-height:1.7;}
+.product-card.big .product-desc{font-size:0.9rem;}
+.product-tag{display:inline-block;font-size:0.55rem;letter-spacing:2px;padding:4px 12px;border-radius:50px;font-weight:900;margin-bottom:16px;}
+.product-link{display:inline-block;margin-top:20px;padding:10px 22px;border-radius:50px;font-size:0.72rem;font-weight:900;color:#000;text-decoration:none;transition:transform 0.2s;}
+.product-link:hover{transform:scale(1.05);}
+
+/* MISSION */
+.mission{padding:100px 48px;background:linear-gradient(135deg,rgba(255,107,107,0.04),rgba(77,150,255,0.04));text-align:center;}
+.mission-inner{max-width:800px;margin:0 auto;}
+.mission h2{font-size:3rem;font-weight:900;margin-bottom:24px;line-height:1.2;}
+.mission p{font-size:1.05rem;color:#777;line-height:2;margin-bottom:48px;}
+.mission-values{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.value{padding:14px 28px;border-radius:50px;font-size:0.78rem;font-weight:900;letter-spacing:1px;}
+
+/* CEO */
+.ceo-section{padding:100px 48px;max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.ceo-avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#ff6b6b,#ffd93d);display:flex;align-items:center;justify-content:center;font-size:5rem;margin:0 auto;}
+.ceo-name{font-size:2rem;font-weight:900;margin-bottom:8px;}
+.ceo-title{font-size:0.7rem;letter-spacing:3px;color:#ffd93d;margin-bottom:20px;}
+.ceo-bio{font-size:0.9rem;color:#777;line-height:1.9;}
+
+/* JOIN */
+.join{padding:120px 48px;text-align:center;position:relative;overflow:hidden;}
+.join h2{font-size:3.5rem;font-weight:900;margin-bottom:20px;}
+.join p{font-size:1rem;color:#666;margin-bottom:48px;}
+
+/* FOOTER */
+footer{padding:48px;border-top:1px solid rgba(255,255,255,0.05);text-align:center;}
+footer p{font-size:0.7rem;color:#333;letter-spacing:2px;}
+footer .rainbow-text{background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">KidEmpire</div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#mission">Mission</a>
+    <a href="#ceo">CEO</a>
+    <a href="#join">Join</a>
+    <a href="https://oliveryvo-cmd.github.io/kid-stock" class="nav-cta" target="_blank">Try Kidstok →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ THE KID-RUN TECH COMPANY ✦</div>
+    <h1>We Are<br><span class="rainbow">KidEmpire.</span></h1>
+    <p>Games. Platforms. Inventions. Films. All built by kids. We're not waiting to grow up — we're building the future right now.</p>
+    <div class="hero-btns">
+      <button class="btn-main" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🚀 See What We Built</button>
+      <button class="btn-ghost" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Join the Empire</button>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-n">8+</div><div class="h-stat-l">PRODUCTS LAUNCHED</div></div>
+      <div class="h-stat"><div class="h-stat-n">1</div><div class="h-stat-l">KID CEO</div></div>
+      <div class="h-stat"><div class="h-stat-n">10</div><div class="h-stat-l">YEARS OLD</div></div>
+      <div class="h-stat"><div class="h-stat-n">∞</div><div class="h-stat-l">BIG IDEAS LEFT</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<div id="products" class="section">
+  <div class="section-tag" style="color:#ff6b6b;">OUR PRODUCTS</div>
+  <div class="section-h">Everything We've Built.</div>
+  <div class="section-sub">From social networks to trading card games to Roblox games — KidEmpire ships real products.</div>
+
+  <div class="products">
+    <div class="product-card big" style="background:linear-gradient(135deg,rgba(255,107,107,0.12),rgba(255,217,61,0.06));">
+      <div class="product-tag" style="background:rgba(255,107,107,0.2);color:#ff6b6b;">🌐 SOCIAL PLATFORM</div>
+      <div class="product-icon">📱</div>
+      <div class="product-name">Kidstok</div>
+      <div class="product-desc">The internet built for kids. Post, follow, like, and connect — 100% safe, 100% kid-run. Real accounts, real posts, real community.</div>
+      <a href="https://oliveryvo-cmd.github.io/kid-stock" target="_blank" class="product-link" style="background:linear-gradient(135deg,#ff6b6b,#ffd93d);">Visit Kidstok →</a>
+    </div>
+
+    <div class="product-card" style="background:rgba(77,150,255,0.08);">
+      <div class="product-tag" style="background:rgba(77,150,255,0.2);color:#4d96ff;">🎮 ROBLOX GAME</div>
+      <div class="product-icon">⚡</div>
+      <div class="product-name">Gods of Now</div>
+      <div class="product-desc">First-person power shooter with Lightning, Fire, Shadow & Wind. Levels, XP, unlockable abilities.</div>
+      <a href="https://www.roblox.com" target="_blank" class="product-link" style="background:linear-gradient(135deg,#4d96ff,#a29bfe);">Play on Roblox →</a>
+    </div>
+
+    <div class="product-card" style="background:rgba(255,217,61,0.08);">
+      <div class="product-tag" style="background:rgba(255,217,61,0.2);color:#ffd93d;">🃏 TRADING CARDS</div>
+      <div class="product-icon">🃏</div>
+      <div class="product-name">KidForever Cards</div>
+      <div class="product-desc">9 original characters with AI artwork, rarity levels, HP and attack stats. Printed and sold at school.</div>
+      <a href="https://oliveryvo-cmd.github.io/kidforever-cards" target="_blank" class="product-link" style="background:linear-gradient(135deg,#ffd93d,#ff9f43);">See the Cards →</a>
+    </div>
+
+    <div class="product-card" style="background:rgba(107,203,119,0.08);">
+      <div class="product-tag" style="background:rgba(107,203,119,0.2);color:#6bcb77;">📺 YOUTUBE CHANNEL</div>
+      <div class="product-icon">🎥</div>
+      <div class="product-name">DisabledTalks</div>
+      <div class="product-desc">Real stories about kids with disabilities. Tourette syndrome, autism, cerebral palsy and more — told by kids.</div>
+      <a href="https://youtube.com/@DisabledTalk" target="_blank" class="product-link" style="background:linear-gradient(135deg,#6bcb77,#4d96ff);">Watch Now →</a>
+    </div>
+
+    <div class="product-card" style="background:rgba(162,155,254,0.08);">
+      <div class="product-tag" style="background:rgba(162,155,254,0.2);color:#a29bfe;">💡 INVENTION</div>
+      <div class="product-icon">🌊</div>
+      <div class="product-name">CalmWave</div>
+      <div class="product-desc">A revolutionary stress relief device for everyone — including kids with disabilities. Patent pending idea by a 10 year old.</div>
+      <a href="#" class="product-link" style="background:linear-gradient(135deg,#a29bfe,#fd79a8);">Coming Soon →</a>
+    </div>
+
+    <div class="product-card big" style="background:linear-gradient(135deg,rgba(255,107,107,0.08),rgba(162,155,254,0.08));">
+      <div class="product-tag" style="background:rgba(255,107,107,0.2);color:#ff6b6b;">🏆 GAME STUDIO</div>
+      <div class="product-icon">🎮</div>
+      <div class="product-name">KidsRebellion Games</div>
+      <div class="product-desc">Our indie game studio with multiple browser games — POVP, Dogfight Galaxy, AliveOrFear, RaceKRG and more. All free to play.</div>
+      <a href="https://oliveryvo-cmd.github.io/inspiringsupport-games" target="_blank" class="product-link" style="background:linear-gradient(135deg,#ff6b6b,#a29bfe);">Play Our Games →</a>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div id="mission" class="mission">
+  <div class="mission-inner">
+    <div class="section-tag" style="color:#6bcb77;text-align:center;">OUR MISSION</div>
+    <h2>Kids Can Build<br>Anything.</h2>
+    <p>KidEmpire was started by a 10 year old with Tourette syndrome who refused to wait until he grew up to make something real. Every product we ship proves that age is just a number — what matters is the idea and the will to build it.</p>
+    <div class="mission-values">
+      <div class="value" style="background:rgba(255,107,107,0.12);color:#ff6b6b;">🔥 No Limits</div>
+      <div class="value" style="background:rgba(255,217,61,0.12);color:#ffd93d;">💛 Disability Included</div>
+      <div class="value" style="background:rgba(107,203,119,0.12);color:#6bcb77;">🌿 100% Kid-Made</div>
+      <div class="value" style="background:rgba(77,150,255,0.12);color:#4d96ff;">🚀 Real Products</div>
+      <div class="value" style="background:rgba(162,155,254,0.12);color:#a29bfe;">💜 Built with Heart</div>
+    </div>
+  </div>
+</div>
+
+<!-- CEO -->
+<div id="ceo" class="ceo-section">
+  <div style="text-align:center;">
+    <div class="ceo-avatar">👑</div>
+  </div>
+  <div>
+    <div class="section-tag" style="color:#ffd93d;">MEET THE CEO</div>
+    <div class="ceo-name">Oliver Vo</div>
+    <div class="ceo-title">FOUNDER & CEO · AGE 10 · LADERA RANCH, CA</div>
+    <div class="ceo-bio">Oliver has Tourette syndrome and started building at age 10. He's launched a social network, a Roblox game, a trading card game, a YouTube channel, and invented a stress relief device — all before middle school. KidEmpire is his vision: a world where kids don't wait to be taken seriously.</div>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div id="join" class="join">
+  <div class="section-tag" style="color:#ff6b6b;display:block;margin-bottom:12px;">JOIN KIDEMPIRE</div>
+  <h2>Ready to Build<br>Something Real?</h2>
+  <p>KidEmpire is always looking for young creators, coders, artists, and dreamers. If you're a kid with a big idea — you belong here.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="https://oliveryvo-cmd.github.io/kid-stock/signup.html" target="_blank" class="btn-main" style="display:inline-block;text-decoration:none;color:#000;padding:16px 40px;background:linear-gradient(135deg,#ff6b6b,#ffd93d);border-radius:50px;font-size:0.95rem;font-weight:900;">🚀 Join Kidstok First</a>
+    <a href="mailto:truongnvo@gmail.com" class="btn-ghost" style="display:inline-block;text-decoration:none;color:#fff;padding:16px 40px;border:2px solid rgba(255,255,255,0.15);border-radius:50px;font-size:0.95rem;font-weight:700;">📧 Contact Oliver</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span class="rainbow-text">KidEmpire</span> · Founded by Oliver Vo · Age 10 · Built different.</p>
+</footer>
+
+</body>
+</html>
