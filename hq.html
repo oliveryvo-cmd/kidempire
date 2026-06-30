@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaKid HQ — Company Headquarters</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#05050a;font-family:'Segoe UI',Arial,sans-serif;color:#fff;overflow-x:hidden;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(5,5,10,0.95);border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+.logo{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#a29bfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:6px;text-decoration:none;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:#888;text-decoration:none;font-size:0.82rem;font-weight:700;transition:color 0.2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{padding:9px 22px;background:linear-gradient(135deg,#ff6b6b,#ffd93d);border:none;border-radius:50px;font-size:0.78rem;font-weight:900;color:#000;cursor:pointer;text-decoration:none;}
+
+.hero{padding:100px 48px 60px;text-align:center;position:relative;}
+.hero-badge{display:inline-block;padding:7px 20px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50px;font-size:0.65rem;font-weight:800;letter-spacing:3px;color:#aaa;margin-bottom:24px;}
+.hero h1{font-size:4rem;font-weight:900;margin-bottom:16px;}
+.rainbow{background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#a29bfe,#ff6b6b);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rainbowShift 4s linear infinite;}
+@keyframes rainbowShift{0%{background-position:0%;}100%{background-position:200%;}}
+.hero p{font-size:1rem;color:#666;max-width:560px;margin:0 auto;}
+
+.hq-grid{max-width:1200px;margin:60px auto;padding:0 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;}
+
+.dept{border-radius:24px;padding:36px;border:1px solid rgba(255,255,255,0.07);transition:transform 0.2s,border-color 0.2s;cursor:default;}
+.dept:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.15);}
+.dept-icon{font-size:3rem;margin-bottom:16px;}
+.dept-tag{font-size:0.6rem;letter-spacing:3px;font-weight:900;margin-bottom:8px;}
+.dept-name{font-size:1.4rem;font-weight:900;margin-bottom:10px;}
+.dept-desc{font-size:0.85rem;color:#666;line-height:1.7;margin-bottom:20px;}
+.dept-products{display:flex;flex-wrap:wrap;gap:8px;}
+.dept-chip{padding:5px 14px;border-radius:50px;font-size:0.65rem;font-weight:800;letter-spacing:1px;}
+
+.stats-bar{max-width:1200px;margin:0 auto 80px;padding:0 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px;text-align:center;}
+.stat-n{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-l{font-size:0.6rem;letter-spacing:2px;color:#444;margin-top:6px;}
+
+.cta-bar{text-align:center;padding:80px 48px;background:linear-gradient(135deg,rgba(255,107,107,0.06),rgba(77,150,255,0.06));border-top:1px solid rgba(255,255,255,0.05);}
+.cta-bar h2{font-size:2.5rem;font-weight:900;margin-bottom:16px;}
+.cta-bar p{color:#555;margin-bottom:32px;font-size:0.95rem;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-main{padding:14px 36px;background:linear-gradient(135deg,#ff6b6b,#ffd93d);border:none;border-radius:50px;font-size:0.9rem;font-weight:900;color:#000;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-ghost{padding:14px 36px;background:transparent;border:2px solid rgba(255,255,255,0.15);border-radius:50px;font-size:0.9rem;font-weight:700;color:#fff;text-decoration:none;display:inline-block;}
+
+footer{padding:40px;border-top:1px solid rgba(255,255,255,0.05);text-align:center;}
+footer p{font-size:0.7rem;color:#333;letter-spacing:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">🪽NexaKid🪽</a>
+  <div class="nav-links">
+    <a href="index.html#products">Products</a>
+    <a href="hq.html" style="color:#fff;">HQ</a>
+    <a href="team.html">Team</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="https://oliveryvo-cmd.github.io/kid-stock" class="nav-cta" target="_blank">Try Kidstok →</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">✦ COMPANY HEADQUARTERS ✦</div>
+  <h1>Welcome to<br><span class="rainbow">NexaKid HQ</span></h1>
+  <p>This is where everything gets built. 5 departments. 1 kid CEO. Infinite ideas.</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-box"><div class="stat-n">8+</div><div class="stat-l">PRODUCTS LIVE</div></div>
+  <div class="stat-box"><div class="stat-n">5</div><div class="stat-l">DEPARTMENTS</div></div>
+  <div class="stat-box"><div class="stat-n">2</div><div class="stat-l">INVENTIONS</div></div>
+  <div class="stat-box"><div class="stat-n">1</div><div class="stat-l">KID RUNNING IT ALL</div></div>
+</div>
+
+<div class="hq-grid">
+
+  <div class="dept" style="background:linear-gradient(135deg,rgba(77,150,255,0.08),rgba(162,155,254,0.05));">
+    <div class="dept-icon">🎮</div>
+    <div class="dept-tag" style="color:#4d96ff;">DEPARTMENT 1</div>
+    <div class="dept-name">Game Studio</div>
+    <div class="dept-desc">We build games — browser games, Roblox games, and future mobile games. KidsRebellion Games is our indie label with 4+ titles live right now.</div>
+    <div class="dept-products">
+      <span class="dept-chip" style="background:rgba(77,150,255,0.15);color:#4d96ff;">Gods of Now</span>
+      <span class="dept-chip" style="background:rgba(77,150,255,0.15);color:#4d96ff;">Dogfight Galaxy</span>
+      <span class="dept-chip" style="background:rgba(77,150,255,0.15);color:#4d96ff;">AliveOrFear</span>
+      <span class="dept-chip" style="background:rgba(77,150,255,0.15);color:#4d96ff;">RaceKRG</span>
+    </div>
+  </div>
+
+  <div class="dept" style="background:linear-gradient(135deg,rgba(255,107,107,0.08),rgba(255,217,61,0.05));">
+    <div class="dept-icon">📱</div>
+    <div class="dept-tag" style="color:#ff6b6b;">DEPARTMENT 2</div>
+    <div class="dept-name">Social & Platforms</div>
+    <div class="dept-desc">We build online platforms for kids. Kidstok is our flagship — a real social network with accounts, posts, likes, and a safe community powered by Firebase.</div>
+    <div class="dept-products">
+      <span class="dept-chip" style="background:rgba(255,107,107,0.15);color:#ff6b6b;">Kidstok</span>
+      <span class="dept-chip" style="background:rgba(255,107,107,0.15);color:#ff6b6b;">KidForever Cards</span>
+    </div>
+  </div>
+
+  <div class="dept" style="background:linear-gradient(135deg,rgba(162,155,254,0.08),rgba(253,121,168,0.05));">
+    <div class="dept-icon">💡</div>
+    <div class="dept-tag" style="color:#a29bfe;">DEPARTMENT 3</div>
+    <div class="dept-name">Inventions Lab</div>
+    <div class="dept-desc">We invent real physical products that solve real problems. Our goal is to enter invention competitions and eventually manufacture products that help people.</div>
+    <div class="dept-products">
+      <span class="dept-chip" style="background:rgba(162,155,254,0.15);color:#a29bfe;">CalmWave</span>
+      <span class="dept-chip" style="background:rgba(162,155,254,0.15);color:#a29bfe;">FocusForge</span>
+    </div>
+  </div>
+
+  <div class="dept" style="background:linear-gradient(135deg,rgba(107,203,119,0.08),rgba(77,150,255,0.05));">
+    <div class="dept-icon">🎥</div>
+    <div class="dept-tag" style="color:#6bcb77;">DEPARTMENT 4</div>
+    <div class="dept-name">Media & Content</div>
+    <div class="dept-desc">We tell stories that matter. DisabledTalks is our YouTube channel giving a voice to kids with disabilities — Tourette syndrome, autism, cerebral palsy and more.</div>
+    <div class="dept-products">
+      <span class="dept-chip" style="background:rgba(107,203,119,0.15);color:#6bcb77;">DisabledTalks YouTube</span>
+    </div>
+  </div>
+
+  <div class="dept" style="background:linear-gradient(135deg,rgba(255,217,61,0.08),rgba(255,159,67,0.05));">
+    <div class="dept-icon">🏆</div>
+    <div class="dept-tag" style="color:#ffd93d;">DEPARTMENT 5</div>
+    <div class="dept-name">Products & Merch</div>
+    <div class="dept-desc">Physical products you can hold. Trading cards, mystery boxes, and future merch. We design, print, and sell real products — not just digital ones.</div>
+    <div class="dept-products">
+      <span class="dept-chip" style="background:rgba(255,217,61,0.15);color:#ffd93d;">KidForever Cards</span>
+      <span class="dept-chip" style="background:rgba(255,217,61,0.15);color:#ffd93d;">Mystery Box (coming soon)</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-bar">
+  <h2>Want to Work Here?</h2>
+  <p>NexaKid is always looking for kids who want to build something real.</p>
+  <div class="cta-btns">
+    <a href="jobs.html" class="btn-main">🚀 See Open Roles</a>
+    <a href="team.html" class="btn-ghost">Meet the Team</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span style="background:linear-gradient(135deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;">NexaKid</span> · Founded by Oliver Vo · Age 10 · Built different.</p>
+</footer>
+
+</body>
+</html>
